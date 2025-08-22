@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ====== Base ====== */
+    :root{
+      --bg:#0f1220;
+      --card:#161a2b;
+      --text:#e6e8ef;
+      --muted:#9aa3b2;
+      --accent:#00bcd4;
+      --accent-2:#7cf5ff;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --pad: clamp(16px, 2vw, 28px);
+      --maxw: 1100px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 80% -10%, #1a2040, transparent) , var(--bg);
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* ====== Header / Nav ====== */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(140%) blur(10px);
+      background: rgba(15,18,32,.6);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      max-width:var(--maxw);
+      margin:auto;
+      padding: 12px var(--pad);
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px}
+    .logo{
+      width:34px;height:34px;border-radius:10px;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow: var(--shadow);
+    }
+    .links{display:flex; gap:18px; align-items:center; list-style:none; padding:0; margin:0}
+    .links a{padding:8px 12px; border-radius:12px; color:var(--muted)}
+    .links a:hover,.links a.active{color:var(--text); background:rgba(255,255,255,.06)}
+    .menu{display:none; font-size:24px; cursor:pointer; padding:6px 10px; border-radius:12px}
+    .menu:hover{background:rgba(255,255,255,.08)}
+
+    /* ====== Sections ====== */
+    section{scroll-margin-top:80px}
+    .container{max-width:var(--maxw); margin:auto; padding: calc(var(--pad)*2) var(--pad)}
+    .muted{color:var(--muted)}
+    .title{font-size:clamp(28px, 4vw, 42px); line-height:1.15; margin:0 0 10px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:12px 18px; border-radius:14px; border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      color:var(--text); cursor:pointer; transition:transform .07s ease, box-shadow .2s ease;
+      box-shadow: var(--shadow);
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background: linear-gradient(135deg,var(--accent),var(--accent-2)); color:#001018; border-color:transparent; font-weight:600}
+
+    /* ====== Hero ====== */
+    .hero{
+      min-height:78vh;
+      display:grid; place-items:center;
+      padding-top:clamp(40px, 8vh, 90px);
+      background:
+        radial-gradient(500px 300px at 20% 0%, rgba(0,188,212,.15), transparent 70%),
+        radial-gradient(800px 400px at 90% 10%, rgba(124,245,255,.08), transparent 70%);
+    }
+    .hero-inner{display:grid; gap:18px; text-align:center}
+    .hero h1{font-size:clamp(36px, 5vw, 56px); margin:0}
+    .hero p{font-size:clamp(16px, 2.2vw, 18px); color:var(--muted); margin:0 auto; max-width:800px}
+    .hero-actions{display:flex; gap:12px; justify-content:center; margin-top:14px; flex-wrap:wrap}
+
+    /* ====== About ====== */
+    .about{
+      display:grid; gap:24px; grid-template-columns: 1.2fr .8fr;
+      align-items:center;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius); padding: clamp(18px, 2.4vw, 28px);
+      box-shadow: var(--shadow);
+    }
+    .skills{display:flex; flex-wrap:wrap; gap:10px}
+    .chip{padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); font-size:14px}
+
+    /* ====== Projects ====== */
+    .grid{
+      display:grid; gap:16px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .project{
+      grid-column: span 12;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius); overflow:hidden; box-shadow: var(--shadow);
+      display:grid; grid-template-columns: 1.2fr 1fr; min-height:220px;
+    }
+    .project .info{padding:20px}
+    .project h3{margin:0 0 6px}
+    .project p{margin:0 0 12px; color:var(--muted)}
+    .project .thumb{
+      background:url("https://picsum.photos/800/600?blur=0.4") center/cover no-repeat;
+      min-height:220px;
+    }
+
+    /* ====== Contact ====== */
+    .contact{
+      display:grid; gap:16px; grid-template-columns: .8fr 1.2fr; align-items:start;
+    }
+    form{display:grid; gap:10px}
+    input, textarea{
+      width:100%; padding:12px 14px; border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04); color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .note{font-size:14px; color:var(--muted)}
+
+    /* ====== Footer ====== */
+    footer{border-top:1px solid rgba(255,255,255,.08); color:var(--muted)}
+    .foot{max-width:var(--maxw); margin:auto; padding: 18px var(--pad); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
+
+    /* ====== Responsive ====== */
+    @media (max-width: 900px){
+      .about{grid-template-columns: 1fr}
+      .project{grid-template-columns: 1fr}
+      .contact{grid-template-columns: 1fr}
+    }
+    @media (max-width: 760px){
+      .links{display:none; position:absolute; right:var(--pad); top:60px; flex-direction:column; background:rgba(15,18,32,.95); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:10px}
+      .links.show{display:flex}
+      .menu{display:block}
+    }
+
+    /* ====== Tiny animations / reveal ====== */
+    .reveal{opacity:0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease}
+    .reveal.show{opacity:1; transform:none}
+    .hover-rise{transition:transform .15s ease}
+    .hover-rise:hover{transform: translateY(-2px)}
+  </style>
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>MyPortfolio</span>
+      </div>
+      <ul class="links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn" href="#contact">Hire me</a></li>
+      </ul>
+      <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+    </nav>
+  </header>
+
+  <!-- ====== Hero ====== -->
+  <section id="home" class="hero">
+    <div class="container hero-inner reveal">
+      <p class="muted">Hi, I’m</p>
+      <h1>JAYDEEP NADIYAPARA</h1>
+      <p>I build fast, accessible websites and delightful UI components with HTML, CSS, and JavaScript.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn primary hover-rise">View Projects →</a>
+        <a href="#about" class="btn hover-rise">Learn more</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== About ====== -->
+  <section id="about">
+    <div class="container about">
+      <div class="card reveal">
+        <h2 class="title">About me</h2>
+        <p class="muted">
+          I’m a front-end developer focused on performance, UX, and clean code.
+          I love design systems, component architecture, and shipping polished experiences.
+        </p>
+        <div class="skills" style="margin-top:10px">
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Responsive Design</span>
+          <span class="chip">Performance</span>
+        </div>
+        <div style="margin-top:18px">
+  <a class="btn primary hover-rise" href="resume.pdf" target="_blank">📄 View Resume</a>
+  <label class="btn hover-rise" for="resumeUpload">⬆ Upload Resume</label>
+  <input type="file" id="resumeUpload" accept=".pdf" style="display:none">
+</div>
+      </div>
+      <div class="card reveal">
+        <h3 style="margin:0 0 8px">Quick facts</h3>
+        <ul class="muted" style="margin:0; padding-left:18px">
+          <li>Based in: rajkot,jamnagar</li>
+          <li>Open to: Full-time / Freelance</li>
+          <li>Currently learning: Web UI</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+    <!-- ====== Education ====== -->
+<section id="education">
+  <div class="container">
+    <h2 class="title reveal">Education</h2>
+    <div class="card reveal">
+      <ul class="muted" style="margin:0; padding-left:18px">
+        <li>10th Grade: <strong>66.66%</strong></li>
+        <li>12th Grade: <strong>51.69%</strong></li>
+        <li>College CPI: <strong>5.45</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+  <!-- ====== Projects ====== -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="title reveal">Selected projects</h2>
+      <div class="grid">
+        <article class="project reveal">
+          <div class="info">
+            <h3>Project One</h3>
+            <p>A lightweight landing page template with semantic HTML and modern CSS.</p>
+            <a class="btn hover-rise" href="#" target="_blank" rel="noopener">Live demo</a>
+          </div>
+          <div class="thumb" role="img" aria-label="Project preview image"></div>
+        </article>
+
+        <article class="project reveal">
+          <div class="info">
+            <h3>Project Two</h3>
+            <p>Reusable UI components written in vanilla JS with zero dependencies.</p>
+            <a class="btn hover-rise" href="#" target="_blank" rel="noopener">Repository</a>
+          </div>
+          <div class="thumb" style="background-image:url('https://picsum.photos/801/601');"></div>
+        </article>
+
+        <article class="project reveal">
+          <div class="info">
+            <h3>Project Three</h3>
+            <p>Accessibility-first blog template featuring keyboard navigation and landmarks.</p>
+            <a class="btn hover-rise" href="#" target="_blank" rel="noopener">Case study</a>
+          </div>
+          <div class="thumb" style="background-image:url('https://picsum.photos/802/602');"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Contact ====== -->
+  <section id="contact">
+    <div class="container contact">
+      <div class="reveal">
+        <h2 class="title">Let’s work together</h2>
+        <p class="muted">Tell me about your project. I typically reply within 1–2 business days.</p>
+        <p class="note">This form is a demo — replace with your backend (EmailJS, Formspree, etc.)</p>
+      </div>
+      <form id="contactForm" class="card reveal" novalidate>
+        <input type="text" id="name" name="name" placeholder="Your name" required />
+        <input type="email" id="email" name="email" placeholder="Email address" required />
+        <textarea id="message" name="message" placeholder="Your message" required></textarea>
+        <button class="btn primary" type="submit">Send message</button>
+      </form>
+    </div>
+    <div style="margin-top:14px; display:grid; gap:8px; font-size:16px;">
+  <p><i class="fa-solid fa-envelope"></i> 
+     <a href="mailto:jaydeepbnadiyapara12@gmail.com"> jaydeepbnadiyapara12@gmail.com</a></p>
+  <p><i class="fa-solid fa-phone"></i> 
+     <a href="tel:+916354945844"> +91 63549 45844</a></p>
+  <p><i class="fa-brands fa-linkedin"></i> 
+     <a href="https://www.linkedin.com/in/jaydeep-nadiyapara-06179626b/" target="_blank" rel="noopener"> https://www.linkedin.com/in/jaydeep-nadiyapara-06179626b/</a></p>
+</div>
+
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <div class="foot">
+  <span>© 2024 Jaydeep Nadiyapara </span>
+  <span>Built with HTML • CSS • JS</span>
+  <span style="display:flex; gap:14px;">
+    <a href="mailto:jaydeepbnadiyapara12@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+    <a href="tel:+916354945844" title="Phone"><i class="fa-solid fa-phone"></i></a>
+    <a href="https://www.linkedin.com/in/jaydeep-nadiyapara-06179626b/" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+  </span>
+</div>
+
+  </footer>
+
+  <script>
+    // ====== Mobile menu ======
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('show'));
+
+    // Close menu after clicking a link (mobile)
+    navLinks.addEventListener('click', (e) => {
+      if(e.target.tagName === 'A') navLinks.classList.remove('show');
+    });
+
+    // ====== Active link on scroll ======
+    const sections = [...document.querySelectorAll('section[id]')];
+    const linkMap = new Map(
+      [...document.querySelectorAll('.links a')]
+        .filter(a => a.getAttribute('href').startsWith('#'))
+        .map(a => [a.getAttribute('href').slice(1), a])
+    );
+    const setActive = () => {
+      let current = sections[0]?.id;
+      const y = window.scrollY + 120;
+      for(const s of sections){ if(y >= s.offsetTop) current = s.id; }
+      linkMap.forEach(a => a.classList.remove('active'));
+      linkMap.get(current)?.classList.add('active');
+    };
+    window.addEventListener('scroll', setActive);
+    setActive();
+
+    // ====== Reveal on scroll (IntersectionObserver) ======
+    const io = new IntersectionObserver((entries) => {
+      for(const e of entries){
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ====== Contact form (demo) ======
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      if(!data.name || !data.email || !data.message){
+        alert('Please fill out all fields.');
+        return;
+      }
+      // Basic email pattern check
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){
+        alert('Please enter a valid email.');
+        return;
+      }
+      alert('Thanks, ' + data.name + '! Your message has been "sent" (demo).');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
